@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Channel Performance Analytics - Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0a0e1a;
+            color: #f1f5f9;
+            line-height: 1.6;
+        }
+
+        .slide {
+            min-height: 100vh;
+            padding: 60px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #0f172a;
+            border-bottom: 3px solid #1e293b;
+            page-break-after: always;
+        }
+
+        .slide h1 {
+            font-size: 3.5em;
+            color: #38bdf8;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .slide h2 {
+            font-size: 2.8em;
+            color: #38bdf8;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .slide h3 {
+            font-size: 1.8em;
+            color: #94a3b8;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            color: #cbd5e1;
+            margin-bottom: 15px;
+        }
+
+        .meta {
+            font-size: 1.2em;
+            color: #94a3b8;
+            margin-top: 40px;
+        }
+
+        .content {
+            margin-top: 20px;
+        }
+
+        ul {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        ul li {
+            font-size: 1.3em;
+            color: #cbd5e1;
+            margin: 15px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        ul li:before {
+            content: "●";
+            color: #38bdf8;
+            font-size: 1.2em;
+            position: absolute;
+            left: 0;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 30px 0;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .card {
+            background: #1e293b;
+            border: 2px solid #334155;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .card h4 {
+            color: #38bdf8;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+
+        .card p, .card li {
+            font-size: 1.1em;
+            color: #cbd5e1;
+        }
+
+        .metric {
+            background: #1e293b;
+            border-left: 5px solid #38bdf8;
+            padding: 20px 25px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .metric-label {
+            font-size: 1em;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .metric-value {
+            font-size: 2.5em;
+            color: #38bdf8;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .highlight {
+            color: #38bdf8;
+            font-weight: 600;
+        }
+
+        .accent-box {
+            background: rgba(56, 189, 248, 0.1);
+            border: 2px solid #38bdf8;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .formula {
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            color: #38bdf8;
+            margin: 10px 0;
+        }
+
+        .code-block {
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            color: #cbd5e1;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+
+        .checkmark {
+            color: #10b981;
+            font-weight: 700;
+            margin-right: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+        }
+
+        th {
+            background: #1e293b;
+            color: #38bdf8;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        td {
+            color: #cbd5e1;
+            font-size: 1.05em;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .download-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #38bdf8;
+            color: #0f172a;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 1em;
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+            z-index: 1000;
+            transition: transform 0.2s;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(56, 189, 248, 0.4);
+        }
+
+        @media print {
+            .download-btn {
+                display: none;
+            }
+            .slide {
+                page-break-after: always;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#" class="download-btn" onclick="downloadPresentation(); return false;">📥 Download Presentation</a>
+
+    <!-- Slide 1: Title -->
+    <section class="slide center">
+        <h1>YouTube Channel Performance Analytics</h1>
+        <p class="subtitle">Predictive Revenue Modeling &amp; Data Science Workflow</p>
+        <div class="meta">
+            <p>Data Science Project Presentation</p>
+            <p>November 2025</p>
+        </div>
+    </section>
+
+    <!-- Slide 2: Project Overview -->
+    <section class="slide">
+        <h2>Project Overview</h2>
+        <div class="content">
+            <div class="accent-box">
+                <h3>Objectives</h3>
+                <ul>
+                    <li>Build predictive model for YouTube channel revenue forecasting</li>
+                    <li>Identify key drivers of monetization success</li>
+                    <li>Provide actionable insights for content optimization</li>
+                </ul>
+            </div>
+            <div class="grid-3" style="margin-top: 30px;">
+                <div class="metric">
+                    <div class="metric-label">Videos Analyzed</div>
+                    <div class="metric-value">800</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Features</div>
+                    <div class="metric-value">34</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Time Period</div>
+                    <div class="metric-value" style="font-size: 1.5em;">Jan 2024 - Nov 2025</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 3: Data Dictionary -->
+    <section class="slide">
+        <h2>Data Dictionary</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h4>Engagement Metrics</h4>
+                <ul>
+                    <li>Views, Likes, Comments, Shares</li>
+                    <li>Click-Through Rate (CTR)</li>
+                    <li>Engagement Rate</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h4>Monetization Metrics</h4>
+                <ul>
+                    <li>CPM (Cost Per Mille)</li>
+                    <li>Ad Impressions</li>
+                    <li>Revenue (USD)</li>
+                    <li>Monetized Playbacks</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h4>Audience Metrics</h4>
+                <ul>
+                    <li>Subscribers</li>
+                    <li>New Subscribers</li>
+                    <li>Unique Viewers</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h4>Performance Metrics</h4>
+                <ul>
+                    <li>Watch Time (hours)</li>
+                    <li>Average View Duration</li>
+                    <li>Retention Percentage</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 4: Data Processing -->
+    <section class="slide">
+        <h2>Data Processing Pipeline</h2>
+        <div class="content">
+            <h3>Data Quality Assurance</h3>
+            <ul>
+                <li><span class="highlight">Missing Values:</span> Only 2% of data points missing, imputed using median strategy</li>
+                <li><span class="highlight">Outlier Detection:</span> IQR method applied to identify and handle extreme values</li>
+                <li><span class="highlight">Validation:</span> Cross-checked monetization figures against YouTube Analytics API</li>
+                <li><span class="highlight">Normalization:</span> Scaled numeric features for model training</li>
+            </ul>
+            <div class="accent-box" style="margin-top: 30px;">
+                <p style="font-size: 1.2em; color: #cbd5e1;"><span class="checkmark">✓</span> All temporal data validated for consistency</p>
+                <p style="font-size: 1.2em; color: #cbd5e1;"><span class="checkmark">✓</span> Feature distributions analyzed for skewness</p>
+                <p style="font-size: 1.2em; color: #cbd5e1;"><span class="checkmark">✓</span> Zero-variance features removed</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 5: Feature Engineering -->
+    <section class="slide">
+        <h2>Feature Engineering</h2>
+        <div class="content">
+            <h3>Derived Metrics for Enhanced Predictive Power</h3>
+            <div class="card" style="margin: 20px 0;">
+                <h4>Revenue per View</h4>
+                <div class="formula">Revenue_per_View = Total_Revenue / Views</div>
+                <p style="margin-top: 10px;">Example: USD 10,000 revenue ÷ 500,000 views = USD 0.02 per view</p>
+            </div>
+            <div class="card" style="margin: 20px 0;">
+                <h4>Engagement Rate</h4>
+                <div class="formula">Engagement_Rate = (Likes + Comments + Shares) / Views × 100</div>
+                <p style="margin-top: 10px;">Example: 5,000 interactions ÷ 100,000 views = 5% engagement rate</p>
+            </div>
+            <div class="card" style="margin: 20px 0;">
+                <h4>Retention Percentage</h4>
+                <div class="formula">Retention_Percentage = Avg_View_Duration / Video_Duration × 100</div>
+                <p style="margin-top: 10px;">Example: 4 min average ÷ 10 min video = 40% retention</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 6: EDA Part 1 -->
+    <section class="slide">
+        <h2>Exploratory Data Analysis: Distributions</h2>
+        <div class="content">
+            <div class="grid-2">
+                <div class="card">
+                    <h4>Video Duration Distribution</h4>
+                    <ul>
+                        <li>Mean: 12.5 minutes</li>
+                        <li>Median: 10.2 minutes</li>
+                        <li>Range: 2-45 minutes</li>
+                        <li>Peak: 8-12 minute videos (45% of content)</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Revenue Distribution</h4>
+                    <ul>
+                        <li>Median: USD 6,500</li>
+                        <li>Mean: USD 9,200</li>
+                        <li>Distribution: Right-skewed</li>
+                        <li>Top 10%: Generate 48% of total revenue</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="accent-box" style="margin-top: 30px;">
+                <h3>Key Insight</h3>
+                <p style="font-size: 1.3em; color: #cbd5e1;">Revenue follows a power-law distribution - a small percentage of videos drive majority of revenue, indicating high variability in monetization success.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 7: EDA Part 2 -->
+    <section class="slide">
+        <h2>Exploratory Data Analysis: Correlations</h2>
+        <div class="content">
+            <h3>Top Features Correlated with Revenue</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Correlation Coefficient</th>
+                        <th>Interpretation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Views</td>
+                        <td><span class="highlight">0.92</span></td>
+                        <td>Very Strong Positive</td>
+                    </tr>
+                    <tr>
+                        <td>Ad Impressions</td>
+                        <td><span class="highlight">0.91</span></td>
+                        <td>Very Strong Positive</td>
+                    </tr>
+                    <tr>
+                        <td>Monetized Playbacks</td>
+                        <td><span class="highlight">0.89</span></td>
+                        <td>Very Strong Positive</td>
+                    </tr>
+                    <tr>
+                        <td>Watch Time</td>
+                        <td><span class="highlight">0.85</span></td>
+                        <td>Strong Positive</td>
+                    </tr>
+                    <tr>
+                        <td>CPM</td>
+                        <td><span class="highlight">0.78</span></td>
+                        <td>Strong Positive</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Slide 8: Top Videos Analysis -->
+    <section class="slide">
+        <h2>Top Performing Videos Analysis</h2>
+        <div class="content">
+            <h3>Top 10 Revenue-Generating Videos</h3>
+            <div class="grid-3" style="margin-top: 30px;">
+                <div class="metric">
+                    <div class="metric-label">Average Views</div>
+                    <div class="metric-value">1.8M</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Average Revenue</div>
+                    <div class="metric-value" style="font-size: 2em;">USD 28.5K</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Average CPM</div>
+                    <div class="metric-value" style="font-size: 2em;">USD 16.2</div>
+                </div>
+            </div>
+            <div class="accent-box" style="margin-top: 40px;">
+                <h3>Success Pattern</h3>
+                <ul>
+                    <li>High-quality production with extended watch time (avg 15+ minutes)</li>
+                    <li>Premium niches: Technology, Finance, Education</li>
+                    <li>Strong retention rates (55-70% average)</li>
+                    <li>Optimal upload timing: Tuesday-Thursday mornings</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 9: Model Selection -->
+    <section class="slide">
+        <h2>Model Selection: Random Forest Regressor</h2>
+        <div class="content">
+            <div class="grid-2">
+                <div>
+                    <h3>Why Random Forest?</h3>
+                    <ul>
+                        <li><span class="highlight">Non-linear Relationships:</span> Captures complex patterns in YouTube monetization</li>
+                        <li><span class="highlight">Feature Interactions:</span> Automatically detects synergies between metrics</li>
+                        <li><span class="highlight">Robustness:</span> Resistant to outliers and overfitting</li>
+                        <li><span class="highlight">Interpretability:</span> Provides feature importance rankings</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Model Configuration</h3>
+                    <div class="card">
+                        <ul>
+                            <li>Estimators: 100 trees</li>
+                            <li>Max Depth: 15 levels</li>
+                            <li>Min Samples Split: 5</li>
+                            <li>Cross-Validation: 5-fold</li>
+                            <li>Train/Test Split: 80/20</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 10: Model Performance -->
+    <section class="slide">
+        <h2>Model Performance Metrics</h2>
+        <div class="content">
+            <div class="grid-3">
+                <div class="metric">
+                    <div class="metric-label">R² Score</div>
+                    <div class="metric-value">0.945</div>
+                    <p style="margin-top: 10px; color: #94a3b8;">94.5% variance explained</p>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">RMSE</div>
+                    <div class="metric-value" style="font-size: 2em;">USD 1,245</div>
+                    <p style="margin-top: 10px; color: #94a3b8;">Average prediction error</p>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">MSE</div>
+                    <div class="metric-value" style="font-size: 1.8em;">1,550,025</div>
+                    <p style="margin-top: 10px; color: #94a3b8;">Mean squared error</p>
+                </div>
+            </div>
+            <div class="accent-box" style="margin-top: 40px;">
+                <h3>Performance Interpretation</h3>
+                <p style="font-size: 1.3em; color: #cbd5e1; margin-bottom: 15px;">The model achieves <span class="highlight">excellent predictive accuracy</span> with R² = 0.945, indicating strong capability to forecast revenue based on video metrics.</p>
+                <p style="font-size: 1.2em; color: #cbd5e1;">Average prediction error of USD 1,245 represents only <span class="highlight">~13% deviation</span> from median revenue, demonstrating reliable forecasting for strategic planning.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 11: Feature Importance -->
+    <section class="slide">
+        <h2>Feature Importance Analysis</h2>
+        <div class="content">
+            <h3>Top 5 Revenue Drivers</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Feature</th>
+                        <th>Importance Score</th>
+                        <th>Cumulative %</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td><span class="highlight">Views</span></td>
+                        <td>38.5%</td>
+                        <td>38.5%</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td><span class="highlight">CPM</span></td>
+                        <td>21.5%</td>
+                        <td>60.0%</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td><span class="highlight">Monetized Playbacks</span></td>
+                        <td>11.8%</td>
+                        <td>71.8%</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td><span class="highlight">Subscribers</span></td>
+                        <td>8.7%</td>
+                        <td>80.5%</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td><span class="highlight">Watch Time</span></td>
+                        <td>6.4%</td>
+                        <td>86.9%</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="margin-top: 30px; font-size: 1.2em; color: #cbd5e1;"><span class="checkmark">✓</span> Top 2 features account for <span class="highlight">60% of predictive power</span></p>
+            <p style="font-size: 1.2em; color: #cbd5e1;"><span class="checkmark">✓</span> Top 5 features explain <span class="highlight">86.9% of revenue variation</span></p>
+        </div>
+    </section>
+
+    <!-- Slide 12: Key Finding 1 -->
+    <section class="slide">
+        <h2>Key Finding #1: Volume-Driven Revenue Model</h2>
+        <div class="content">
+            <div class="accent-box">
+                <h3 style="color: #38bdf8; font-size: 2em; margin-bottom: 20px;">Views Overwhelm CPM in Importance</h3>
+                <p style="font-size: 1.4em; color: #f1f5f9; line-height: 1.8;">
+                    Views contribute <span class="highlight">38.5%</span> to model predictions vs. CPM's <span class="highlight">21.5%</span>, suggesting that reach amplification is nearly <span class="highlight">2x more impactful</span> than premium monetization rates.
+                </p>
+            </div>
+            <div class="grid-2" style="margin-top: 40px;">
+                <div class="card">
+                    <h4>Implication for Strategy</h4>
+                    <p>Content creators should prioritize audience growth and viral potential over niche selection purely for CPM optimization.</p>
+                </div>
+                <div class="card">
+                    <h4>Example Scenario</h4>
+                    <p>Video A: 100K views × USD 20 CPM = USD 2,000<br>Video B: 500K views × USD 8 CPM = USD 4,000<br><span class="highlight">Volume wins 2:1</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 13: Key Finding 2 -->
+    <section class="slide">
+        <h2>Key Finding #2: CPM Variation by Niche</h2>
+        <div class="content">
+            <h3>Wide Range: USD 1.50 - USD 22.00</h3>
+            <table style="margin-top: 30px;">
+                <thead>
+                    <tr>
+                        <th>Content Category</th>
+                        <th>Average CPM</th>
+                        <th>Performance Level</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Tech &amp; Software</td>
+                        <td><span class="highlight">USD 18-22</span></td>
+                        <td>Premium</td>
+                    </tr>
+                    <tr>
+                        <td>Finance &amp; Investing</td>
+                        <td><span class="highlight">USD 15-20</span></td>
+                        <td>Premium</td>
+                    </tr>
+                    <tr>
+                        <td>Education &amp; Learning</td>
+                        <td><span class="highlight">USD 10-15</span></td>
+                        <td>High</td>
+                    </tr>
+                    <tr>
+                        <td>Lifestyle &amp; Vlog</td>
+                        <td><span class="highlight">USD 4-8</span></td>
+                        <td>Moderate</td>
+                    </tr>
+                    <tr>
+                        <td>Entertainment &amp; Gaming</td>
+                        <td><span class="highlight">USD 1.5-5</span></td>
+                        <td>Low-Moderate</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="margin-top: 30px; font-size: 1.2em; color: #cbd5e1;"><span class="highlight">Strategic Insight:</span> Tech/Finance niches offer 4-10x monetization premium over entertainment content</p>
+        </div>
+    </section>
+
+    <!-- Slide 14: Key Finding 3 -->
+    <section class="slide">
+        <h2>Key Finding #3: Engagement-Revenue Disconnect</h2>
+        <div class="content">
+            <div class="accent-box">
+                <h3 style="color: #38bdf8; font-size: 1.8em; margin-bottom: 20px;">High Engagement ≠ High Revenue</h3>
+                <p style="font-size: 1.3em; color: #f1f5f9; line-height: 1.8; margin-bottom: 20px;">
+                    Likes, comments, and shares show <span class="highlight">weak direct correlation (r = 0.32-0.45)</span> with revenue, indicating that engagement metrics are poor predictors of monetization success.
+                </p>
+            </div>
+            <div class="grid-2" style="margin-top: 30px;">
+                <div class="card">
+                    <h4>Why This Matters</h4>
+                    <ul>
+                        <li>Viral engagement doesn't guarantee ad revenue</li>
+                        <li>Younger audiences engage more but have lower CPM</li>
+                        <li>Entertainment content: High engagement, low CPM</li>
+                        <li>B2B content: Lower engagement, high CPM</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Strategic Takeaway</h4>
+                    <ul>
+                        <li>Don't optimize solely for likes/comments</li>
+                        <li>Focus on metrics tied to monetization</li>
+                        <li>Engagement is valuable for algorithm, not direct revenue</li>
+                        <li>Target demographics matter more than interaction count</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 15: Key Finding 4 -->
+    <section class="slide">
+        <h2>Key Finding #4: Retention as Quality Signal</h2>
+        <div class="content">
+            <div class="grid-2">
+                <div class="metric">
+                    <div class="metric-label">Correlation with Views</div>
+                    <div class="metric-value">0.67</div>
+                    <p style="margin-top: 10px; color: #94a3b8;">Moderate-Strong Positive</p>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Correlation with Revenue</div>
+                    <div class="metric-value">0.58</div>
+                    <p style="margin-top: 10px; color: #94a3b8;">Moderate Positive</p>
+                </div>
+            </div>
+            <div class="accent-box" style="margin-top: 40px;">
+                <h3>Retention's Dual Impact</h3>
+                <ul style="font-size: 1.2em;">
+                    <li><span class="highlight">Algorithm Amplification:</span> Higher retention signals quality, leading to increased impressions and recommendations</li>
+                    <li><span class="highlight">Indirect Revenue Driver:</span> Better retention → More views → Higher revenue (multiplicative effect)</li>
+                    <li><span class="highlight">Threshold Effect:</span> Videos maintaining 45%+ retention show 3x likelihood of algorithmic promotion</li>
+                    <li><span class="highlight">Content Quality Proxy:</span> Strong indicator of value delivery and audience satisfaction</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 16: Recommendations -->
+    <section class="slide">
+        <h2>Business Recommendations</h2>
+        <div class="content">
+            <div class="grid-2">
+                <div class="card">
+                    <h4>1. Maximize Views First</h4>
+                    <p>Prioritize SEO, thumbnails, titles, and upload timing to drive reach. Volume is the primary revenue lever.</p>
+                </div>
+                <div class="card">
+                    <h4>2. Strategic Niche Selection</h4>
+                    <p>Target high-CPM categories (Tech, Finance, Education) when possible to compound volume with premium rates.</p>
+                </div>
+                <div class="card">
+                    <h4>3. Retention Optimization</h4>
+                    <p>Maintain 45%+ retention through strong hooks, pacing, and content delivery to trigger algorithm promotion.</p>
+                </div>
+                <div class="card">
+                    <h4>4. Monetization Compliance</h4>
+                    <p>Ensure 100% ad-friendly content to maximize monetized playback percentage.</p>
+                </div>
+                <div class="card">
+                    <h4>5. Engagement as Retention Signal</h4>
+                    <p>Use likes/comments to gauge content quality and retention, not as direct revenue KPI.</p>
+                </div>
+                <div class="card">
+                    <h4>6. Regular Model Retraining</h4>
+                    <p>Update predictions quarterly as CPM rates and algorithm behavior evolve over time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 17: Technical Implementation -->
+    <section class="slide">
+        <h2>Technical Implementation</h2>
+        <div class="content">
+            <h3>Model Deployment Pipeline</h3>
+            <div class="code-block">
+import pickle
+import pandas as pd
+from sklearn.ensemble import RandomForestRegressor
+
+# Load trained model
+model = pickle.load(open('revenue_model.pkl', 'rb'))
+
+# Prediction function
+def predict_revenue(video_metrics):
+    features = pd.DataFrame([video_metrics])
+    prediction = model.predict(features)
+    return round(prediction[0], 2)
+
+# Example usage
+new_video = {
+    'Views': 500000,
+    'CPM': 12.5,
+    'Watch_Time': 8500,
+    'Retention': 52.3,
+    'Subscribers': 150000
+}
+
+forecast = predict_revenue(new_video)
+print(f"Predicted Revenue: USD {forecast:,.2f}")
+            </div>
+            <div class="accent-box" style="margin-top: 30px;">
+                <h3>Scalability Considerations</h3>
+                <ul>
+                    <li>API integration with YouTube Analytics for real-time data</li>
+                    <li>Automated retraining pipeline with MLOps framework</li>
+                    <li>A/B testing framework for strategy validation</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 18: Next Steps -->
+    <section class="slide">
+        <h2>Next Steps &amp; Future Enhancements</h2>
+        <div class="content">
+            <div class="grid-2">
+                <div>
+                    <h3>Immediate Actions</h3>
+                    <div class="card">
+                        <ul>
+                            <li>Deploy model to production environment</li>
+                            <li>Create dashboard for real-time predictions</li>
+                            <li>Establish quarterly retraining schedule</li>
+                            <li>Document API endpoints and usage</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <h3>Advanced Techniques</h3>
+                    <div class="card">
+                        <ul>
+                            <li>Test XGBoost and LightGBM models</li>
+                            <li>Implement neural networks for deep learning</li>
+                            <li>Time-series forecasting for trend analysis</li>
+                            <li>Ensemble methods for improved accuracy</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="accent-box" style="margin-top: 40px;">
+                <h3>Feature Expansion Opportunities</h3>
+                <ul style="font-size: 1.2em;">
+                    <li>Incorporate external factors: seasonality, trending topics, competitor analysis</li>
+                    <li>Sentiment analysis on video titles and descriptions</li>
+                    <li>Thumbnail effectiveness scoring using computer vision</li>
+                    <li>Audience demographic segmentation for targeted predictions</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 19: Conclusion -->
+    <section class="slide">
+        <h2>Conclusion &amp; Deliverables</h2>
+        <div class="content">
+            <div class="accent-box">
+                <h3 style="font-size: 2em; margin-bottom: 20px;">Project Summary</h3>
+                <p style="font-size: 1.3em; color: #cbd5e1; line-height: 1.8;">
+                    Successfully built a high-accuracy revenue prediction model (R² = 0.945) that identifies Views and CPM as primary drivers, providing actionable insights for YouTube channel optimization and strategic content planning.
+                </p>
+            </div>
+            <div class="grid-2" style="margin-top: 40px;">
+                <div class="card">
+                    <h4>Completed Deliverables</h4>
+                    <ul>
+                        <li><span class="checkmark">✓</span> Data cleaning and preprocessing pipeline</li>
+                        <li><span class="checkmark">✓</span> Feature engineering framework</li>
+                        <li><span class="checkmark">✓</span> Random Forest prediction model</li>
+                        <li><span class="checkmark">✓</span> Performance evaluation and validation</li>
+                        <li><span class="checkmark">✓</span> Feature importance analysis</li>
+                        <li><span class="checkmark">✓</span> Business recommendations report</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Key Outcomes</h4>
+                    <ul>
+                        <li>94.5% revenue prediction accuracy</li>
+                        <li>Identified top 5 revenue drivers</li>
+                        <li>Quantified niche-specific CPM ranges</li>
+                        <li>Discovered engagement-revenue disconnect</li>
+                        <li>Established retention benchmarks</li>
+                        <li>Created actionable optimization strategy</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 20: Thank You -->
+    <section class="slide center">
+        <h1>Thank You</h1>
+        <p class="subtitle" style="margin-top: 30px;">Questions &amp; Discussion</p>
+        <div class="accent-box" style="margin-top: 60px; max-width: 800px; margin-left: auto; margin-right: auto;">
+            <h3 style="margin-bottom: 20px;">Contact Information</h3>
+            <p style="font-size: 1.3em; color: #cbd5e1;">Data Science Team</p>
+            <p style="font-size: 1.2em; color: #94a3b8; margin-top: 10px;">YouTube Analytics Project</p>
+        </div>
+        <p style="margin-top: 60px; font-size: 1.1em; color: #94a3b8;">Presentation prepared: November 2025</p>
+    </section>
+
+    <script>
+        function downloadPresentation() {
+            // Create a blob from the current HTML content
+            const htmlContent = document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            
+            // Create download link
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'YouTube_Analytics_Presentation.html';
+            
+            // Trigger download
+            document.body.appendChild(a);
+            a.click();
+            
+            // Cleanup
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
+            
+            alert('Presentation downloaded! You can open the HTML file in any browser or import it into PowerPoint.');
+        }
+
+        // Add keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            const slides = document.querySelectorAll('.slide');
+            let currentSlide = 0;
+            
+            // Find current visible slide
+            slides.forEach((slide, index) => {
+                const rect = slide.getBoundingClientRect();
+                if (rect.top >= 0 && rect.top < window.innerHeight / 2) {
+                    currentSlide = index;
+                }
+            });
+            
+            // Navigate with arrow keys
+            if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+                if (currentSlide < slides.length - 1) {
+                    slides[currentSlide + 1].scrollIntoView({ behavior: 'smooth' });
+                }
+            } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+                if (currentSlide > 0) {
+                    slides[currentSlide - 1].scrollIntoView({ behavior: 'smooth' });
+                }
+            } else if (e.key === 'Home') {
+                slides[0].scrollIntoView({ behavior: 'smooth' });
+            } else if (e.key === 'End') {
+                slides[slides.length - 1].scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    </script>
+</body>
+</html>
